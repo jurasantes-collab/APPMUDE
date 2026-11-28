@@ -71,7 +71,6 @@ int main(int argc, char *argv[]) {
                 } else {
                     if (syscall_num == SYS_UNAME && uts_addr != 0) {
                         write_string(child, uts_addr + 130, "4.4.111-17652412");
-                        // Desconecta imediatamente após falsificar para o app não travar!
                         ptrace(PTRACE_DETACH, child, 0, 0);
                         return 0;
                     }
