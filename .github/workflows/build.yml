@@ -1,0 +1,32 @@
+name: Build Android Ptrace Binary
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25c
+
+      - name: Compile ARM64 and ARM32 Binaries
+        run: |
+          TOOLCHAIN=$NDK_ROOT/toolchains/llvm/prebuilt/linux-x86_64/bin
+          $TOOLCHAIN/aarch64-linux-android28-clang -O2 -static ptrace_spoof.c -o ptrace_spoof_arm64
+          $TOOLCHAIN/armv7a-linux-androideabi28-clang -O2 -static ptrace_spoof.c -o ptrace_spoof_arm32
+
+      - name: Upload Binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ptrace_spoof_binaries
+          path: |
+            ptrace_spoof_arm64
+            ptrace_spoof_arm32
