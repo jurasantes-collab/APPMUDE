@@ -78,7 +78,7 @@ int main(int argc, char *argv[]) {
                     }
                     in_syscall[idx] = 0;
                 }
-            } else if (stopsig != SIGTRAP) {
+            } else if (stopsig != SIGTRAP && stopsig != SIGSTOP) {
                 sig = stopsig;
             }
         }
